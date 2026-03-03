@@ -1,0 +1,1812 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Wool and Willow - Wedding Venue</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Lato:wght@300;400;500;700&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- React & ReactDOM from unpkg -->
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.development.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+
+    <!-- Babel Standalone for JSX -->
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+    <style>
+        :root {
+            --cream-light: #FDF8F0;
+            --cream-mid: #FAF3E8;
+            --sage-dark: #4A5D4E;
+            --sage-light: #6B7F6F;
+            --terracotta: #C4754B;
+            --terracotta-light: #D4956A;
+            --charcoal: #2C2C2C;
+            --charcoal-light: #3D3D3D;
+            --gold: #B8975A;
+        }
+
+        * {
+            font-family: 'Lato', sans-serif;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Playfair Display', serif;
+        }
+
+        body {
+            background-color: var(--cream-light);
+            color: var(--charcoal);
+        }
+
+        /* Custom scroll behavior */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Hero image styling with overlay */
+        .hero-image {
+            position: relative;
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+        }
+
+        .hero-image::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 1;
+        }
+
+        .hero-image-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        /* Image placeholder patterns (for fallback) */
+        .image-placeholder {
+            background: linear-gradient(135deg, rgba(107, 127, 111, 0.8) 0%, rgba(74, 93, 78, 0.8) 25%, rgba(253, 248, 240, 0.6) 50%, rgba(196, 117, 75, 0.8) 75%, rgba(184, 151, 90, 0.7) 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .image-placeholder::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image:
+                linear-gradient(45deg, rgba(255, 255, 255, 0.03) 25%, transparent 25%),
+                linear-gradient(-45deg, rgba(255, 255, 255, 0.03) 25%, transparent 25%),
+                linear-gradient(45deg, transparent 75%, rgba(255, 255, 255, 0.03) 75%),
+                linear-gradient(-45deg, transparent 75%, rgba(255, 255, 255, 0.03) 75%);
+            background-size: 40px 40px;
+            background-position: 0 0, 0 20px, 20px -20px, -20px 0px;
+            pointer-events: none;
+        }
+
+        /* Real image styling */
+        .venue-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        /* Navbar transitions */
+        .navbar {
+            transition: all 0.3s ease;
+        }
+
+        .navbar-transparent {
+            background-color: transparent;
+        }
+
+        .navbar-solid {
+            background-color: rgba(253, 248, 240, 0.95);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .nav-link {
+            transition: color 0.3s ease;
+        }
+
+        .nav-link:hover {
+            color: var(--gold);
+        }
+
+        .nav-link.active {
+            color: var(--terracotta);
+            border-bottom: 2px solid var(--terracotta);
+            padding-bottom: 2px;
+        }
+
+        /* Smooth fade in animation */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fade-in {
+            animation: fadeIn 0.8s ease-out forwards;
+            opacity: 0;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+        }
+
+        /* Card hover effects */
+        .card-hover {
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .card-hover:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+        }
+
+        /* Button styles */
+        .btn-primary {
+            background-color: var(--terracotta);
+            color: white;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            font-weight: 500;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--terracotta-light);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(196, 117, 75, 0.3);
+        }
+
+        .btn-secondary {
+            background-color: var(--sage-dark);
+            color: white;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            font-weight: 500;
+        }
+
+        .btn-secondary:hover {
+            background-color: var(--sage-light);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(74, 93, 78, 0.3);
+        }
+
+        .btn-outline {
+            border: 2px solid var(--terracotta);
+            background-color: transparent;
+            color: var(--terracotta);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            font-weight: 500;
+        }
+
+        .btn-outline:hover {
+            background-color: var(--terracotta);
+            color: white;
+        }
+
+        /* Accordion styles */
+        .accordion-item {
+            border-bottom: 1px solid #e0d5c7;
+        }
+
+        .accordion-button {
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            width: 100%;
+            text-align: left;
+            padding: 1.5rem 0;
+            font-family: 'Playfair Display', serif;
+            font-size: 1.1rem;
+            color: var(--charcoal);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.3s ease;
+        }
+
+        .accordion-button:hover {
+            color: var(--terracotta);
+        }
+
+        .accordion-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+            padding-left: 0;
+        }
+
+        .accordion-content.active {
+            max-height: 500px;
+            padding-bottom: 1.5rem;
+        }
+
+        /* Section styling */
+        section {
+            padding: 5rem 2rem;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            color: var(--sage-dark);
+            margin-bottom: 1rem;
+        }
+
+        .section-subtitle {
+            font-size: 1rem;
+            color: var(--sage-light);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Grid layouts */
+        .grid-cols-responsive {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        /* Lightbox styles */
+        .lightbox-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: rgba(0, 0, 0, 0.9);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 50;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .lightbox-content {
+            position: relative;
+            max-width: 90vw;
+            max-height: 90vh;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .lightbox-image {
+            max-width: 100%;
+            max-height: 85vh;
+            object-fit: contain;
+        }
+
+        .lightbox-button {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background-color: rgba(255, 255, 255, 0.3);
+            color: white;
+            border: none;
+            padding: 1rem 1.5rem;
+            cursor: pointer;
+            font-size: 1.5rem;
+            transition: all 0.3s ease;
+            z-index: 10;
+        }
+
+        .lightbox-button:hover {
+            background-color: rgba(255, 255, 255, 0.5);
+        }
+
+        .lightbox-button.prev {
+            left: 1rem;
+        }
+
+        .lightbox-button.next {
+            right: 1rem;
+        }
+
+        .lightbox-close {
+            position: absolute;
+            top: 2rem;
+            right: 2rem;
+            background-color: rgba(255, 255, 255, 0.3);
+            color: white;
+            border: none;
+            width: 3rem;
+            height: 3rem;
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            z-index: 10;
+        }
+
+        .lightbox-close:hover {
+            background-color: rgba(255, 255, 255, 0.5);
+        }
+
+        /* Back to top button */
+        .back-to-top {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            background-color: var(--terracotta);
+            color: white;
+            width: 3rem;
+            height: 3rem;
+            border-radius: 50%;
+            border: none;
+            cursor: pointer;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            transition: all 0.3s ease;
+            z-index: 40;
+        }
+
+        .back-to-top.show {
+            display: flex;
+        }
+
+        .back-to-top:hover {
+            background-color: var(--terracotta-light);
+            transform: translateY(-3px);
+        }
+
+        /* Form styles */
+        .form-input, .form-select, .form-textarea {
+            background-color: var(--cream-light);
+            border: 2px solid #e0d5c7;
+            border-radius: 0.5rem;
+            padding: 0.75rem 1rem;
+            font-family: 'Lato', sans-serif;
+            transition: all 0.3s ease;
+            color: var(--charcoal);
+        }
+
+        .form-input:focus, .form-select:focus, .form-textarea:focus {
+            outline: none;
+            border-color: var(--terracotta);
+            background-color: white;
+            box-shadow: 0 0 0 3px rgba(196, 117, 75, 0.1);
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--sage-dark);
+            font-weight: 500;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        /* Testimonial styling */
+        .testimonial {
+            background-color: var(--cream-mid);
+            padding: 2.5rem;
+            border-left: 4px solid var(--gold);
+            border-radius: 0.5rem;
+            position: relative;
+        }
+
+        .testimonial::before {
+            content: '"';
+            position: absolute;
+            top: -20px;
+            left: 20px;
+            font-size: 3rem;
+            color: var(--gold);
+            opacity: 0.5;
+        }
+
+        /* Timeline styling */
+        .timeline {
+            position: relative;
+            padding: 2rem 0;
+        }
+
+        .timeline-item {
+            margin-bottom: 3rem;
+            position: relative;
+            padding-left: 3rem;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 1rem;
+            height: 1rem;
+            background-color: var(--gold);
+            border-radius: 50%;
+            border: 3px solid var(--cream-light);
+            box-shadow: 0 0 0 2px var(--sage-dark);
+        }
+
+        .timeline-item::after {
+            content: '';
+            position: absolute;
+            left: 7px;
+            top: 1rem;
+            width: 2px;
+            height: calc(100% + 2rem);
+            background-color: var(--sage-light);
+        }
+
+        .timeline-item:last-child::after {
+            display: none;
+        }
+
+        .timeline-date {
+            font-weight: 600;
+            color: var(--terracotta);
+            font-size: 0.95rem;
+        }
+
+        .timeline-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.3rem;
+            color: var(--sage-dark);
+            margin: 0.5rem 0;
+        }
+
+        .timeline-description {
+            color: #666;
+            font-size: 0.95rem;
+        }
+
+        /* Mobile hamburger */
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            gap: 0.35rem;
+        }
+
+        .hamburger span {
+            width: 1.5rem;
+            height: 3px;
+            background-color: var(--charcoal);
+            transition: all 0.3s ease;
+        }
+
+        .hamburger.active span:nth-child(1) {
+            transform: rotate(45deg) translate(10px, 10px);
+        }
+
+        .hamburger.active span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .hamburger.active span:nth-child(3) {
+            transform: rotate(-45deg) translate(7px, -7px);
+        }
+
+        /* Mobile menu */
+        .mobile-menu {
+            position: fixed;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: var(--cream-light);
+            display: flex;
+            flex-direction: column;
+            z-index: 40;
+            transform: translateX(-100%);
+            transition: transform 0.3s ease;
+            padding-top: 5rem;
+        }
+
+        .mobile-menu.active {
+            transform: translateX(0);
+        }
+
+        .mobile-menu a {
+            padding: 1rem 2rem;
+            text-decoration: none;
+            color: var(--charcoal);
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+        }
+
+        .mobile-menu a:hover {
+            background-color: var(--cream-mid);
+            color: var(--terracotta);
+        }
+
+        /* Responsive design */
+        @media (max-width: 768px) {
+            .hamburger {
+                display: flex;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            section {
+                padding: 3rem 1.5rem;
+            }
+
+            .grid-cols-responsive {
+                grid-template-columns: 1fr;
+            }
+
+            .testimonial {
+                padding: 2rem;
+                margin: 0 1rem;
+            }
+        }
+
+        @media (max-width: 1024px) {
+            section {
+                padding: 4rem 1.5rem;
+            }
+        }
+
+        /* Scrollbar styling */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--cream-light);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--sage-light);
+            border-radius: 5px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--sage-dark);
+        }
+    </style>
+</head>
+<body>
+    <div id="root"></div>
+
+    <script type="text/babel">
+        const { useState, useEffect, useRef, createContext, useContext } = React;
+
+        // ---- Minimal hash router (no library needed) ----
+        const RouterContext = createContext({ path: '/', navigate: () => {} });
+
+        const useLocation = () => {
+            const { path } = useContext(RouterContext);
+            return { pathname: path };
+        };
+
+        const useNavigate = () => {
+            const { navigate } = useContext(RouterContext);
+            return navigate;
+        };
+
+        const Link = ({ to, children, className, onClick, ...rest }) => {
+            const { navigate } = useContext(RouterContext);
+            const handleClick = (e) => {
+                e.preventDefault();
+                if (onClick) onClick(e);
+                navigate(to);
+            };
+            return <a href={'#' + to} className={className} onClick={handleClick} {...rest}>{children}</a>;
+        };
+
+        const SimpleRouter = ({ children }) => {
+            const getPath = () => {
+                const hash = window.location.hash.replace('#', '') || '/';
+                return hash;
+            };
+            const [path, setPath] = useState(getPath);
+
+            const navigate = (to) => {
+                window.location.hash = to;
+            };
+
+            useEffect(() => {
+                const onHashChange = () => {
+                    setPath(getPath());
+                    window.scrollTo(0, 0);
+                };
+                window.addEventListener('hashchange', onHashChange);
+                return () => window.removeEventListener('hashchange', onHashChange);
+            }, []);
+
+            return (
+                <RouterContext.Provider value={{ path, navigate }}>
+                    {children}
+                </RouterContext.Provider>
+            );
+        };
+
+        const RouteSwitch = ({ routes }) => {
+            const { path } = useContext(RouterContext);
+            const match = routes.find(r => r.path === path) || routes.find(r => r.path === '/');
+            return match ? match.element : null;
+        };
+        // ---- End router ----
+
+        // Utility hook for scroll detection
+        const useScrollPosition = () => {
+            const [scrollY, setScrollY] = useState(0);
+
+            useEffect(() => {
+                const handleScroll = () => setScrollY(window.scrollY);
+                window.addEventListener('scroll', handleScroll);
+                return () => window.removeEventListener('scroll', handleScroll);
+            }, []);
+
+            return scrollY;
+        };
+
+        // Utility hook for intersection observer (fade in animations)
+        const useIntersectionObserver = (options = {}) => {
+            const ref = useRef(null);
+            const [isVisible, setIsVisible] = useState(false);
+
+            useEffect(() => {
+                const observer = new IntersectionObserver(([entry]) => {
+                    if (entry.isIntersecting) {
+                        setIsVisible(true);
+                        observer.unobserve(entry.target);
+                    }
+                }, { threshold: 0.1, ...options });
+
+                if (ref.current) observer.observe(ref.current);
+                return () => observer.disconnect();
+            }, []);
+
+            return { ref, isVisible };
+        };
+
+        // Gallery data with real photos
+        const allGalleryImages = [
+            { id: 1, filename: 'shed-night.jpeg', category: 'Venue', title: 'Shed Night Exterior', alt: 'Dramatic night exterior of the main venue with illuminated timber and corrugated iron' },
+            { id: 2, filename: 'exterior-day.png', category: 'Venue', title: 'Daytime Exterior', alt: 'Barn-style building with wine barrel tables and umbrellas during daytime' },
+            { id: 3, filename: 'shed-evening.jpg', category: 'Venue', title: 'Evening Venue', alt: 'Wide shot of shed during event with guests mingling outside and fairy lights' },
+            { id: 4, filename: 'reception-full.jpg', category: 'Receptions', title: 'Reception Venue', alt: 'Packed reception inside shed showing crowd and chandeliers' },
+            { id: 5, filename: 'table-setup.jpeg', category: 'Receptions', title: 'Table Setting', alt: 'Elegant long table with white roses, candles, and crystal glasses' },
+            { id: 6, filename: 'band.jpeg', category: 'Receptions', title: 'Live Entertainment', alt: 'Live band performing inside the shed with timber walls and warm lighting' },
+            { id: 7, filename: 'chandeliers.jpeg', category: 'Details', title: 'Chandelier Detail', alt: 'Stunning double-ring chandelier hanging from exposed beam ceiling' },
+            { id: 8, filename: 'ceremony-wide.jpg', category: 'Ceremonies', title: 'Ceremony Area', alt: 'Wide ceremony shot with guests holding white parasols and gum trees' },
+            { id: 9, filename: 'ceremony-couple.jpeg', category: 'Ceremonies', title: 'Bride and Groom', alt: 'Bride and groom walking down from ceremony platform by the dam' },
+            { id: 10, filename: 'outdoor-sunset.jpeg', category: 'Spaces', title: 'Cocktail Area', alt: 'Outdoor cocktail area at dusk with barrels, umbrella, and arbor' },
+            { id: 11, filename: 'garden-sunset.jpg', category: 'Gardens', title: 'Garden Sunset', alt: 'Garden path with arbor and dramatic sunset clouds' },
+            { id: 12, filename: 'garden-details.jpg', category: 'Gardens', title: 'Garden Details', alt: 'Garden path at sunset with wicker pear sculpture and fairy lights' },
+            { id: 13, filename: 'glamping-sunset.png', category: 'Details', title: 'Glamping Tents', alt: 'Bell tents at sunset with fairy lights on fence' },
+            { id: 14, filename: 'fountain.jpg', category: 'Gardens', title: 'Garden Fountain', alt: 'Tiered stone fountain with box hedging and green grounds' },
+            { id: 15, filename: 'homestead.jpeg', category: 'Spaces', title: 'Homestead', alt: 'Brick homestead building with garden seating and roses' },
+            { id: 16, filename: 'fireplace.jpeg', category: 'Details', title: 'Fireplace', alt: 'Brick fireplace with roaring fire and twilight sky' },
+            { id: 17, filename: 'hay-truck.jpg', category: 'Character', title: 'Vintage Truck', alt: 'Vintage orange Thames Trader truck loaded with hay bales in paddock' }
+        ];
+
+        // Navbar Component
+        const Navbar = () => {
+            const scrollY = useScrollPosition();
+            const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+            const location = useLocation();
+
+            const isHomePage = location.pathname === '/';
+            const navbarSolid = scrollY > 100;
+
+            return (
+                <nav className={`navbar fixed w-full top-0 z-30 ${navbarSolid ? 'navbar-solid' : isHomePage ? 'navbar-transparent' : 'navbar-solid'}`}>
+                    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                        <div className="flex justify-between items-center h-16">
+                            <Link to="/" className="flex items-center gap-2">
+                                <span className="text-2xl font-bold" style={{ fontFamily: "'Playfair Display', serif", color: 'var(--sage-dark)' }}>
+                                    🌾
+                                </span>
+                                <span style={{ fontFamily: "'Playfair Display', serif", color: 'var(--sage-dark)', fontWeight: '600', fontSize: '1.2rem' }}>
+                                    The Wool & Willow
+                                </span>
+                            </Link>
+
+                            <div className="nav-links hidden md:flex gap-8">
+                                <Link to="/" className={`nav-link ${location.pathname === '/' ? 'active' : ''}`}>Home</Link>
+                                <Link to="/about" className={`nav-link ${location.pathname === '/about' ? 'active' : ''}`}>About</Link>
+                                <Link to="/spaces" className={`nav-link ${location.pathname === '/spaces' ? 'active' : ''}`}>Spaces</Link>
+                                <Link to="/gallery" className={`nav-link ${location.pathname === '/gallery' ? 'active' : ''}`}>Gallery</Link>
+                                <Link to="/packages" className={`nav-link ${location.pathname === '/packages' ? 'active' : ''}`}>Packages</Link>
+                                <Link to="/contact" className={`nav-link ${location.pathname === '/contact' ? 'active' : ''}`}>Contact</Link>
+                            </div>
+
+                            <div className="hamburger" onClick={() => setMobileMenuOpen(!mobileMenuOpen)}>
+                                <span></span>
+                                <span></span>
+                                <span></span>
+                            </div>
+                        </div>
+                    </div>
+
+                    {mobileMenuOpen && (
+                        <div className="mobile-menu active">
+                            <Link to="/" onClick={() => setMobileMenuOpen(false)}>Home</Link>
+                            <Link to="/about" onClick={() => setMobileMenuOpen(false)}>About</Link>
+                            <Link to="/spaces" onClick={() => setMobileMenuOpen(false)}>Spaces</Link>
+                            <Link to="/gallery" onClick={() => setMobileMenuOpen(false)}>Gallery</Link>
+                            <Link to="/packages" onClick={() => setMobileMenuOpen(false)}>Packages</Link>
+                            <Link to="/contact" onClick={() => setMobileMenuOpen(false)}>Contact</Link>
+                        </div>
+                    )}
+                </nav>
+            );
+        };
+
+        // Back to Top Button
+        const BackToTopButton = () => {
+            const scrollY = useScrollPosition();
+            const [showButton, setShowButton] = useState(false);
+
+            useEffect(() => {
+                setShowButton(scrollY > 300);
+            }, [scrollY]);
+
+            const scrollToTop = () => {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            };
+
+            return (
+                <button
+                    className={`back-to-top ${showButton ? 'show' : ''}`}
+                    onClick={scrollToTop}
+                    aria-label="Back to top"
+                >
+                    ↑
+                </button>
+            );
+        };
+
+        // Footer Component
+        const Footer = () => {
+            return (
+                <footer style={{ backgroundColor: 'var(--charcoal)', color: 'white' }} className="py-12">
+                    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                        <div className="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
+                            <div>
+                                <h4 style={{ fontFamily: "'Playfair Display', serif", fontSize: '1.2rem' }} className="mb-4">About Us</h4>
+                                <p className="text-sm text-gray-300 leading-relaxed">
+                                    A beautifully restored heritage wool shed surrounded by willow gardens, offering intimate and elegant spaces for your special celebration.
+                                </p>
+                            </div>
+
+                            <div>
+                                <h4 style={{ fontFamily: "'Playfair Display', serif", fontSize: '1.2rem' }} className="mb-4">Quick Links</h4>
+                                <ul className="space-y-2 text-sm">
+                                    <li><Link to="/spaces" className="text-gray-300 hover:text-white transition">Spaces</Link></li>
+                                    <li><Link to="/gallery" className="text-gray-300 hover:text-white transition">Gallery</Link></li>
+                                    <li><Link to="/packages" className="text-gray-300 hover:text-white transition">Packages</Link></li>
+                                    <li><Link to="/contact" className="text-gray-300 hover:text-white transition">Get in Touch</Link></li>
+                                </ul>
+                            </div>
+
+                            <div>
+                                <h4 style={{ fontFamily: "'Playfair Display', serif", fontSize: '1.2rem' }} className="mb-4">Contact</h4>
+                                <p className="text-sm text-gray-300">
+                                    <strong>Phone:</strong> (555) 123-4567<br/>
+                                    <strong>Email:</strong> hello@woolandwillow.com<br/>
+                                    <strong>Location:</strong> Willow Valley, CA 95670
+                                </p>
+                            </div>
+
+                            <div>
+                                <h4 style={{ fontFamily: "'Playfair Display', serif", fontSize: '1.2rem' }} className="mb-4">Connect</h4>
+                                <div className="flex gap-4 mb-4">
+                                    <a href="#" className="text-gray-300 hover:text-white transition text-lg">📘</a>
+                                    <a href="#" className="text-gray-300 hover:text-white transition text-lg">📷</a>
+                                    <a href="#" className="text-gray-300 hover:text-white transition text-lg">📌</a>
+                                </div>
+                                <p className="text-sm text-gray-300">Subscribe to our newsletter</p>
+                                <div className="mt-2 flex gap-2">
+                                    <input
+                                        type="email"
+                                        placeholder="Your email"
+                                        className="flex-1 px-3 py-2 text-sm rounded text-black"
+                                    />
+                                    <button className="btn-primary px-4 py-2 text-sm">Subscribe</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div className="border-t border-gray-700 pt-8 text-center text-sm text-gray-400">
+                            <p>&copy; 2024 The Wool and Willow. All rights reserved. | Privacy Policy | Terms of Service</p>
+                        </div>
+                    </div>
+                </footer>
+            );
+        };
+
+        // Home Page
+        const HomePage = () => {
+            const navigate = useNavigate();
+            const { ref: storySectionRef, isVisible: storySectionVisible } = useIntersectionObserver();
+            const { ref: spacesRef, isVisible: spacesVisible } = useIntersectionObserver();
+            const { ref: testimonialRef, isVisible: testimonialVisible } = useIntersectionObserver();
+
+            return (
+                <>
+                    {/* Hero Section with Real Image */}
+                    <section
+                        className="hero-image text-white h-screen flex items-center justify-center relative pt-16"
+                        style={{ backgroundImage: "url('img/shed-night.jpeg')" }}
+                    >
+                        <div className="hero-image-content text-center max-w-2xl px-4">
+                            <h1 className="text-6xl md:text-7xl font-bold mb-4" style={{ fontFamily: "'Playfair Display', serif" }}>
+                                The Wool and Willow
+                            </h1>
+                            <p className="text-xl md:text-2xl mb-8 opacity-95">
+                                Where Heritage Meets Celebration
+                            </p>
+                            <button
+                                onClick={() => navigate('/contact')}
+                                className="btn-primary px-8 py-3 rounded-lg text-lg"
+                            >
+                                Start Planning Your Wedding
+                            </button>
+                        </div>
+                    </section>
+
+                    {/* Our Story Section */}
+                    <section
+                        ref={storySectionRef}
+                        className={`bg-white fade-in ${storySectionVisible ? 'visible' : ''}`}
+                    >
+                        <div className="max-w-3xl mx-auto text-center">
+                            <h2 className="section-title">Our Story in Brief</h2>
+                            <p className="text-lg text-gray-600 leading-relaxed mb-6">
+                                Nestled in the heart of Willow Valley, The Wool and Willow is a beautifully restored heritage venue that honors its 150-year history. Our restored wool shed and enchanting willow gardens provide the perfect backdrop for your most cherished moments.
+                            </p>
+                            <Link
+                                to="/about"
+                                className="text-terracotta font-semibold hover:underline"
+                                style={{ color: 'var(--terracotta)' }}
+                            >
+                                Read Our Full Story →
+                            </Link>
+                        </div>
+                    </section>
+
+                    {/* Featured Spaces */}
+                    <section
+                        ref={spacesRef}
+                        className={`bg-gray-50 fade-in ${spacesVisible ? 'visible' : ''}`}
+                    >
+                        <div className="max-w-7xl mx-auto">
+                            <div className="section-header">
+                                <h2 className="section-title">Featured Spaces</h2>
+                                <p className="section-subtitle">Discover our versatile venues designed for your celebration</p>
+                            </div>
+
+                            <div className="grid-cols-responsive">
+                                {[
+                                    { name: 'The Wool Shed', capacity: '200 Guests', description: 'Our signature ceremony and reception space', image: 'img/chandeliers.jpeg', alt: 'Stunning double-ring chandelier in the Wool Shed' },
+                                    { name: 'The Garden', capacity: '150 Guests', description: 'Enchanting outdoor ceremony venue', image: 'img/garden-sunset.jpg', alt: 'Garden path with arbor and dramatic sunset' },
+                                    { name: 'The Homestead', capacity: '50 Guests', description: 'Intimate gatherings and smaller celebrations', image: 'img/homestead.jpeg', alt: 'Brick homestead building with garden seating' }
+                                ].map((space, idx) => (
+                                    <div key={idx} className="card-hover bg-white rounded-lg overflow-hidden shadow-lg">
+                                        <div className="h-48 overflow-hidden relative">
+                                            <img src={space.image} alt={space.alt} className="venue-image" />
+                                        </div>
+                                        <div className="p-6">
+                                            <h3 style={{ fontFamily: "'Playfair Display', serif", color: 'var(--sage-dark)' }} className="text-xl font-semibold mb-2">
+                                                {space.name}
+                                            </h3>
+                                            <p className="text-sm text-gray-600 mb-4">{space.description}</p>
+                                            <p style={{ color: 'var(--terracotta)' }} className="font-semibold mb-4">
+                                                Up to {space.capacity}
+                                            </p>
+                                            <Link to="/spaces" className="btn-outline px-4 py-2 rounded inline-block">
+                                                View Details
+                                            </Link>
+                                        </div>
+                                    </div>
+                                ))}
+                            </div>
+                        </div>
+                    </section>
+
+                    {/* Testimonial Section with Featured Image */}
+                    <section
+                        ref={testimonialRef}
+                        className={`fade-in ${testimonialVisible ? 'visible' : ''}`}
+                        style={{
+                            backgroundImage: "url('img/ceremony-couple.jpeg')",
+                            backgroundSize: 'cover',
+                            backgroundPosition: 'center'
+                        }}
+                    >
+                        <div style={{
+                            position: 'absolute',
+                            top: 0,
+                            left: 0,
+                            right: 0,
+                            bottom: 0,
+                            backgroundColor: 'rgba(0, 0, 0, 0.6)',
+                            zIndex: 0
+                        }}></div>
+                        <div style={{ position: 'relative', zIndex: 1 }} className="max-w-3xl mx-auto">
+                            <div className="testimonial" style={{ backgroundColor: 'rgba(250, 243, 232, 0.95)' }}>
+                                <p className="text-lg mb-4 leading-relaxed italic">
+                                    Our wedding at The Wool and Willow was absolutely magical. The historic charm combined with the stunning gardens created the perfect atmosphere for our celebration. The team was attentive and professional throughout the entire day.
+                                </p>
+                                <p style={{ color: 'var(--sage-dark)' }} className="font-semibold">
+                                    — Sarah & Michael Chen, Married June 2023
+                                </p>
+                            </div>
+                        </div>
+                    </section>
+
+                    {/* CTA Section */}
+                    <section style={{ backgroundColor: 'var(--sage-dark)', color: 'white' }} className="text-center">
+                        <h2 style={{ fontFamily: "'Playfair Display', serif" }} className="text-3xl md:text-4xl font-bold mb-6">
+                            Ready to Celebrate?
+                        </h2>
+                        <p className="text-lg mb-8 opacity-95">
+                            Let us help you create an unforgettable wedding day
+                        </p>
+                        <button
+                            onClick={() => navigate('/contact')}
+                            className="btn-primary px-8 py-3 rounded-lg text-lg"
+                        >
+                            Get in Touch Today
+                        </button>
+                    </section>
+                </>
+            );
+        };
+
+        // About Page
+        const AboutPage = () => {
+            const { ref: storyRef, isVisible: storyVisible } = useIntersectionObserver();
+            const { ref: teamRef, isVisible: teamVisible } = useIntersectionObserver();
+            const { ref: valuesRef, isVisible: valuesVisible } = useIntersectionObserver();
+            const { ref: timelineRef, isVisible: timelineVisible } = useIntersectionObserver();
+
+            return (
+                <>
+                    {/* Hero */}
+                    <div
+                        className="hero-image h-64 flex items-center justify-center text-white pt-16"
+                        style={{ backgroundImage: "url('img/garden-sunset.jpg')" }}
+                    >
+                        <h1 style={{ fontFamily: "'Playfair Display', serif", position: 'relative', zIndex: 2 }} className="text-5xl font-bold">
+                            Our Story
+                        </h1>
+                    </div>
+
+                    {/* Our Story */}
+                    <section
+                        ref={storyRef}
+                        className={`bg-white fade-in ${storyVisible ? 'visible' : ''}`}
+                    >
+                        <div className="max-w-6xl mx-auto">
+                            <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start">
+                                <div>
+                                    <h2 className="section-title">The Wool and Willow Heritage</h2>
+                                    <div className="space-y-4 text-lg text-gray-600">
+                                        <p>
+                                            Built in 1874, our signature structure began as a working wool shed for one of the region's largest sheep stations. Over 150 years, it has witnessed countless seasons and stories, its sturdy wooden beams and stone foundations telling tales of rural heritage and community gatherings.
+                                        </p>
+                                        <p>
+                                            In 2019, we lovingly restored this architectural gem while preserving its historic character. The soaring timber ceilings, exposed stone walls, and original hardwood floors now provide an extraordinary backdrop for celebrations. Surrounding the shed, we've cultivated enchanting gardens where mature willow trees create intimate ceremony spaces and photo opportunities.
+                                        </p>
+                                        <p>
+                                            Today, The Wool and Willow stands as a testament to sustainable heritage preservation. We're passionate about providing couples with a venue that honors the past while celebrating their future—a space where history and hope intertwine.
+                                        </p>
+                                    </div>
+                                </div>
+                                <div className="h-96 overflow-hidden rounded-lg">
+                                    <img src="img/exterior-day.png" alt="Barn-style building with wine barrel tables" className="venue-image" />
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    {/* Team Section */}
+                    <section
+                        ref={teamRef}
+                        className={`bg-gray-50 fade-in ${teamVisible ? 'visible' : ''}`}
+                    >
+                        <div className="max-w-7xl mx-auto">
+                            <div className="section-header">
+                                <h2 className="section-title">Meet Our Team</h2>
+                                <p className="section-subtitle">Dedicated professionals committed to making your day perfect</p>
+                            </div>
+
+                            <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+                                {[
+                                    { name: 'Eleanor Hayes', role: 'Venue Manager', bio: 'With 15 years in event management, Eleanor ensures every detail is flawless.' },
+                                    { name: 'James Whitfield', role: 'Events Coordinator', bio: 'James brings creativity and meticulous attention to planning and design.' },
+                                    { name: 'Sophie Chen', role: 'Guest Experience Lead', bio: 'Sophie creates memorable experiences through exceptional hospitality and care.' }
+                                ].map((member, idx) => (
+                                    <div key={idx} className="text-center">
+                                        <div className="image-placeholder h-48 rounded-lg mb-4"></div>
+                                        <h3 style={{ fontFamily: "'Playfair Display', serif", color: 'var(--sage-dark)' }} className="text-xl font-semibold mb-1">
+                                            {member.name}
+                                        </h3>
+                                        <p style={{ color: 'var(--terracotta)' }} className="font-semibold text-sm mb-3">
+                                            {member.role}
+                                        </p>
+                                        <p className="text-gray-600 text-sm">{member.bio}</p>
+                                    </div>
+                                ))}
+                            </div>
+                        </div>
+                    </section>
+
+                    {/* Values Section */}
+                    <section
+                        ref={valuesRef}
+                        className={`bg-white fade-in ${valuesVisible ? 'visible' : ''}`}
+                    >
+                        <div className="max-w-7xl mx-auto">
+                            <div className="section-header">
+                                <h2 className="section-title">Our Values</h2>
+                            </div>
+
+                            <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+                                {[
+                                    { icon: '🌍', title: 'Sustainability', desc: 'We operate with environmental consciousness, using local suppliers and sustainable practices.' },
+                                    { icon: '🏛️', title: 'Heritage', desc: 'We honor the past while embracing the future, preserving history for generations to come.' },
+                                    { icon: '💝', title: 'Personal Touch', desc: 'Every celebration is unique. We tailor every detail to reflect your love story.' }
+                                ].map((value, idx) => (
+                                    <div key={idx} className="text-center p-6">
+                                        <div className="text-5xl mb-4">{value.icon}</div>
+                                        <h3 style={{ fontFamily: "'Playfair Display', serif", color: 'var(--sage-dark)' }} className="text-2xl font-semibold mb-3">
+                                            {value.title}
+                                        </h3>
+                                        <p className="text-gray-600">{value.desc}</p>
+                                    </div>
+                                ))}
+                            </div>
+                        </div>
+                    </section>
+
+                    {/* Timeline */}
+                    <section
+                        ref={timelineRef}
+                        className={`bg-gray-50 fade-in ${timelineVisible ? 'visible' : ''}`}
+                    >
+                        <div className="max-w-3xl mx-auto">
+                            <h2 className="section-title text-center mb-12">Our Journey</h2>
+
+                            <div className="timeline">
+                                {[
+                                    { year: '1874', title: 'The Beginning', desc: 'Original wool shed constructed as part of the region\'s thriving agricultural heritage.' },
+                                    { year: '1950s-2010s', title: 'The Working Years', desc: 'Decades of service as an active agricultural building, hosting community events and gatherings.' },
+                                    { year: '2019', title: 'Historic Restoration', desc: 'Careful restoration begun to preserve architectural integrity while modernizing facilities.' },
+                                    { year: '2020', title: 'Rebirth as Venue', desc: 'The Wool and Willow opens as an exclusive wedding and events venue.' },
+                                    { year: '2024', title: 'Growing Legacy', desc: 'Hundreds of celebrations hosted, countless memories created in our heritage spaces.' }
+                                ].map((item, idx) => (
+                                    <div key={idx} className="timeline-item">
+                                        <div className="timeline-date">{item.year}</div>
+                                        <div className="timeline-title">{item.title}</div>
+                                        <div className="timeline-description">{item.desc}</div>
+                                    </div>
+                                ))}
+                            </div>
+                        </div>
+                    </section>
+                </>
+            );
+        };
+
+        // Spaces Page
+        const SpacesPage = () => {
+            const { ref: detailsRef, isVisible: detailsVisible } = useIntersectionObserver();
+
+            return (
+                <>
+                    {/* Hero */}
+                    <div
+                        className="hero-image h-64 flex items-center justify-center text-white pt-16"
+                        style={{ backgroundImage: "url('img/reception-full.jpg')" }}
+                    >
+                        <h1 style={{ fontFamily: "'Playfair Display', serif", position: 'relative', zIndex: 2 }} className="text-5xl font-bold">
+                            Our Spaces
+                        </h1>
+                    </div>
+
+                    {/* Spaces Details */}
+                    <section className={`bg-white fade-in ${detailsVisible ? 'visible' : ''}`} ref={detailsRef}>
+                        <div className="max-w-6xl mx-auto space-y-16">
+                            {[
+                                {
+                                    name: 'The Wool Shed',
+                                    capacity: 200,
+                                    description: 'Our flagship venue featuring soaring timber ceilings and authentic heritage character. The main ceremonial and reception space with capacity for 200 guests.',
+                                    features: ['Soaring timber ceilings', 'Capacity for 200 guests', 'Pristine hardwood floors', 'Ambient natural lighting', 'Full kitchen facilities', 'Separate bridal suite', 'Accessible facilities', 'Climate controlled'],
+                                    images: ['img/chandeliers.jpeg', 'img/reception-full.jpg', 'img/table-setup.jpeg', 'img/shed-night.jpeg']
+                                },
+                                {
+                                    name: 'The Willow Garden',
+                                    capacity: 150,
+                                    description: 'An enchanting outdoor ceremony space surrounded by mature willow trees and manicured gardens. Perfect for memorable ceremonies and cocktail receptions.',
+                                    features: ['Mature willow tree canopy', 'Flexible ceremony setup', 'Capacity for 150 guests', 'Picturesque photo locations', 'Adjacent covered pavilion', 'Year-round beauty', 'Natural amphitheater layout', 'Romantic ambiance'],
+                                    images: ['img/ceremony-wide.jpg', 'img/ceremony-couple.jpeg', 'img/outdoor-sunset.jpeg', 'img/garden-sunset.jpg']
+                                },
+                                {
+                                    name: 'The Homestead',
+                                    capacity: 50,
+                                    description: 'An intimate, charming space perfect for smaller celebrations, rehearsal dinners, and special gatherings. The brick homestead building with period charm.',
+                                    features: ['Cozy period furnishings', 'Capacity for 50 guests', 'Stone fireplace', 'Private entrance', 'Adjacent garden courtyard', 'Flexible layout options', 'Restaurant-quality catering', 'Premium finishes'],
+                                    images: ['img/homestead.jpeg', 'img/fireplace.jpeg']
+                                }
+                            ].map((space, idx) => (
+                                <div key={idx} className="border-b pb-12 last:border-b-0">
+                                    <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start mb-8">
+                                        <div className="h-96 overflow-hidden rounded-lg">
+                                            <img src={space.images[0]} alt={space.name} className="venue-image" />
+                                        </div>
+                                        <div>
+                                            <h2 style={{ fontFamily: "'Playfair Display', serif", color: 'var(--sage-dark)' }} className="text-4xl font-bold mb-3">
+                                                {space.name}
+                                            </h2>
+                                            <p style={{ color: 'var(--terracotta)' }} className="text-xl font-semibold mb-6">
+                                                Up to {space.capacity} Guests
+                                            </p>
+                                            <p className="text-lg text-gray-600 mb-8 leading-relaxed">
+                                                {space.description}
+                                            </p>
+                                            <h3 style={{ fontFamily: "'Playfair Display', serif", color: 'var(--sage-dark)' }} className="text-xl font-semibold mb-4">
+                                                Features
+                                            </h3>
+                                            <ul className="grid grid-cols-2 gap-3 mb-8">
+                                                {space.features.map((feature, fidx) => (
+                                                    <li key={fidx} className="flex items-center gap-2">
+                                                        <span style={{ color: 'var(--gold)' }}>✓</span>
+                                                        <span>{feature}</span>
+                                                    </li>
+                                                ))}
+                                            </ul>
+                                            <Link to="/contact" className="btn-primary px-6 py-3 rounded inline-block">
+                                                Request Information
+                                            </Link>
+                                        </div>
+                                    </div>
+
+                                    {/* Additional space images grid */}
+                                    {space.images.length > 1 && (
+                                        <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+                                            {space.images.slice(1).map((img, imgIdx) => (
+                                                <div key={imgIdx} className="h-40 rounded-lg overflow-hidden">
+                                                    <img src={img} alt={`${space.name} detail ${imgIdx + 1}`} className="venue-image" />
+                                                </div>
+                                            ))}
+                                        </div>
+                                    )}
+                                </div>
+                            ))}
+                        </div>
+                    </section>
+                </>
+            );
+        };
+
+        // Gallery Page with Lightbox
+        const GalleryPage = () => {
+            const [filter, setFilter] = useState('All');
+            const [selectedImage, setSelectedImage] = useState(null);
+            const { ref: galleryRef, isVisible: galleryVisible } = useIntersectionObserver();
+
+            const filteredImages = filter === 'All' ? allGalleryImages : allGalleryImages.filter(img => img.category === filter);
+            const currentIndex = selectedImage ? filteredImages.findIndex(img => img.id === selectedImage.id) : -1;
+
+            const nextImage = () => {
+                if (currentIndex < filteredImages.length - 1) {
+                    setSelectedImage(filteredImages[currentIndex + 1]);
+                }
+            };
+
+            const prevImage = () => {
+                if (currentIndex > 0) {
+                    setSelectedImage(filteredImages[currentIndex - 1]);
+                }
+            };
+
+            // Get unique categories from all gallery images
+            const categories = ['All', ...new Set(allGalleryImages.map(img => img.category))];
+
+            return (
+                <>
+                    {/* Hero */}
+                    <div
+                        className="hero-image h-64 flex items-center justify-center text-white pt-16"
+                        style={{ backgroundImage: "url('img/shed-night.jpeg')" }}
+                    >
+                        <h1 style={{ fontFamily: "'Playfair Display', serif", position: 'relative', zIndex: 2 }} className="text-5xl font-bold">
+                            Gallery
+                        </h1>
+                    </div>
+
+                    {/* Gallery */}
+                    <section
+                        ref={galleryRef}
+                        className={`bg-white fade-in ${galleryVisible ? 'visible' : ''}`}
+                    >
+                        <div className="max-w-7xl mx-auto">
+                            <div className="section-header">
+                                <h2 className="section-title">Photo Gallery</h2>
+                                <p className="section-subtitle">Inspiration for your celebration</p>
+                            </div>
+
+                            {/* Filter buttons */}
+                            <div className="flex flex-wrap gap-4 justify-center mb-12">
+                                {categories.map(cat => (
+                                    <button
+                                        key={cat}
+                                        onClick={() => { setFilter(cat); setSelectedImage(null); }}
+                                        className={`px-6 py-2 rounded transition ${filter === cat ? 'btn-primary' : 'btn-outline'}`}
+                                    >
+                                        {cat}
+                                    </button>
+                                ))}
+                            </div>
+
+                            {/* Image grid */}
+                            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                                {filteredImages.map((image) => (
+                                    <div
+                                        key={image.id}
+                                        className="card-hover h-64 rounded-lg cursor-pointer overflow-hidden"
+                                        onClick={() => setSelectedImage(image)}
+                                    >
+                                        <img src={`${image.filename}`} alt={image.alt} className="venue-image" />
+                                    </div>
+                                ))}
+                            </div>
+                        </div>
+                    </section>
+
+                    {/* Lightbox */}
+                    {selectedImage && (
+                        <div className="lightbox-overlay" onClick={() => setSelectedImage(null)}>
+                            <div className="lightbox-content" onClick={(e) => e.stopPropagation()}>
+                                <img
+                                    src={selectedImage.filename}
+                                    alt={selectedImage.alt}
+                                    className="lightbox-image"
+                                />
+
+                                {currentIndex > 0 && (
+                                    <button className="lightbox-button prev" onClick={prevImage}>
+                                        ‹
+                                    </button>
+                                )}
+
+                                {currentIndex < filteredImages.length - 1 && (
+                                    <button className="lightbox-button next" onClick={nextImage}>
+                                        ›
+                                    </button>
+                                )}
+
+                                <button className="lightbox-close" onClick={() => setSelectedImage(null)}>
+                                    ✕
+                                </button>
+
+                                <div style={{ color: 'white', textAlign: 'center', marginTop: '1rem' }}>
+                                    <p style={{ fontFamily: "'Playfair Display', serif", fontSize: '1.1rem', marginBottom: '0.5rem' }}>
+                                        {selectedImage.title}
+                                    </p>
+                                    <p style={{ fontSize: '0.9rem', opacity: 0.8 }}>
+                                        {currentIndex + 1} of {filteredImages.length}
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    )}
+                </>
+            );
+        };
+
+        // Packages Page
+        const PackagesPage = () => {
+            const [expandedFAQ, setExpandedFAQ] = useState(null);
+            const { ref: packagesRef, isVisible: packagesVisible } = useIntersectionObserver();
+            const { ref: faqRef, isVisible: faqVisible } = useIntersectionObserver();
+
+            const faqs = [
+                {
+                    q: 'What months are you available for bookings?',
+                    a: 'We welcome celebrations year-round. Spring and autumn are our most popular seasons, though each season offers unique charm. Contact us to discuss your preferred dates.'
+                },
+                {
+                    q: 'Is your venue inclusive for all celebration types?',
+                    a: 'Absolutely. We celebrate all love stories and welcome ceremonies of every tradition. Our team is dedicated to creating an inclusive and welcoming environment.'
+                },
+                {
+                    q: 'Can we bring our own caterer?',
+                    a: 'Our Heritage and Bespoke packages include a curated list of preferred caterers. The Willow package can accommodate external caterers. Pricing varies based on your selection.'
+                },
+                {
+                    q: 'What is included in venue setup?',
+                    a: 'Our packages include basic venue setup, tables, chairs, linens, and access to all facilities. Premium setup options vary by package.'
+                },
+                {
+                    q: 'Are there accommodations nearby?',
+                    a: 'Yes! We have partnerships with local hotels and inns. Our Bespoke package includes special rates and discounts for your guests.'
+                },
+                {
+                    q: 'What is your cancellation policy?',
+                    a: 'Policies vary by package and booking date. We\'re happy to discuss flexible options for your peace of mind. Contact us for detailed terms.'
+                },
+                {
+                    q: 'Can we have an after-hours celebration?',
+                    a: 'Extended hours can be arranged for an additional fee. Evening celebrations create magical ambiance in our historic spaces.'
+                },
+                {
+                    q: 'Do you offer day-of coordination?',
+                    a: 'Day-of coordination is included in our Heritage and Bespoke packages. Day-of enhancement is available for the Willow package.'
+                }
+            ];
+
+            return (
+                <>
+                    {/* Hero */}
+                    <div
+                        className="hero-image h-64 flex items-center justify-center text-white pt-16"
+                        style={{ backgroundImage: "url('img/table-setup.jpeg')" }}
+                    >
+                        <h1 style={{ fontFamily: "'Playfair Display', serif", position: 'relative', zIndex: 2 }} className="text-5xl font-bold">
+                            Packages & Pricing
+                        </h1>
+                    </div>
+
+                    {/* Packages */}
+                    <section
+                        ref={packagesRef}
+                        className={`bg-white fade-in ${packagesVisible ? 'visible' : ''}`}
+                    >
+                        <div className="max-w-7xl mx-auto">
+                            <div className="section-header">
+                                <h2 className="section-title">Wedding Packages</h2>
+                                <p className="section-subtitle">Customizable options for every vision and budget</p>
+                            </div>
+
+                            <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12">
+                                {[
+                                    {
+                                        name: 'Willow',
+                                        price: '$8,500',
+                                        description: 'Perfect for intimate gatherings',
+                                        features: [
+                                            'Venue rental (8 hours)',
+                                            'Tables, chairs, linens',
+                                            'Basic setup and breakdown',
+                                            'Access to all spaces',
+                                            'Parking included',
+                                            'Wi-Fi access',
+                                            'Restroom facilities',
+                                            'Ceremony or reception'
+                                        ]
+                                    },
+                                    {
+                                        name: 'Heritage',
+                                        price: '$14,500',
+                                        description: 'Our most popular choice',
+                                        features: [
+                                            'Venue rental (10 hours)',
+                                            'Premium setup & styling',
+                                            'Full event coordinator',
+                                            'Preferred caterer partnerships',
+                                            'Bar setup & service',
+                                            'Lighting & sound system',
+                                            'Day-of coordination',
+                                            'Complimentary ceremony rehearsal'
+                                        ],
+                                        featured: true
+                                    },
+                                    {
+                                        name: 'Bespoke',
+                                        price: '$22,000',
+                                        description: 'Fully customized perfection',
+                                        features: [
+                                            'Unlimited venue access',
+                                            'Full planning & design consultation',
+                                            'Premium styling services',
+                                            'Full event management team',
+                                            'Elevated catering options',
+                                            'Premium bar program',
+                                            'Guest accommodations discount',
+                                            'Post-event documentation'
+                                        ]
+                                    }
+                                ].map((pkg, idx) => (
+                                    <div
+                                        key={idx}
+                                        className={`rounded-lg p-8 transition ${pkg.featured ? 'shadow-2xl ring-2' : 'shadow-lg'}`}
+                                        style={{
+                                            backgroundColor: 'white',
+                                            borderColor: pkg.featured ? 'var(--gold)' : 'transparent'
+                                        }}
+                                    >
+                                        {pkg.featured && (
+                                            <div style={{ backgroundColor: 'var(--gold)', color: 'white' }} className="inline-block px-3 py-1 rounded text-xs font-semibold mb-3">
+                                                POPULAR
+                                            </div>
+                                        )}
+                                        <h3 style={{ fontFamily: "'Playfair Display', serif", color: 'var(--sage-dark)' }} className="text-3xl font-bold mb-2">
+                                            {pkg.name}
+                                        </h3>
+                                        <p style={{ color: 'var(--terracotta)' }} className="text-2xl font-bold mb-2">
+                                            from {pkg.price}
+                                        </p>
+                                        <p className="text-gray-600 mb-6">{pkg.description}</p>
+                                        <ul className="space-y-3 mb-8">
+                                            {pkg.features.map((feature, fidx) => (
+                                                <li key={fidx} className="flex items-start gap-3">
+                                                    <span style={{ color: 'var(--gold)' }} className="text-lg">✓</span>
+                                                    <span className="text-sm">{feature}</span>
+                                                </li>
+                                            ))}
+                                        </ul>
+                                        <Link to="/contact" className="btn-primary w-full py-3 rounded inline-block text-center">
+                                            Inquire Now
+                                        </Link>
+                                    </div>
+                                ))}
+                            </div>
+
+                            {/* What's Included */}
+                            <div style={{ backgroundColor: 'var(--cream-mid)' }} className="rounded-lg p-8">
+                                <h3 style={{ fontFamily: "'Playfair Display', serif", color: 'var(--sage-dark)' }} className="text-2xl font-bold mb-6 text-center">
+                                    What's Included in Every Package
+                                </h3>
+                                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                                    {[
+                                        'Elegant venue spaces',
+                                        'Professional restroom facilities',
+                                        'Full kitchen access',
+                                        'Ample parking',
+                                        'Wireless internet',
+                                        'Climate control',
+                                        'Liability insurance',
+                                        'Guest welcome area',
+                                        'Professional coordination'
+                                    ].map((item, idx) => (
+                                        <div key={idx} className="flex items-center gap-3">
+                                            <span style={{ color: 'var(--gold)' }} className="text-lg">✓</span>
+                                            <span>{item}</span>
+                                        </div>
+                                    ))}
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    {/* FAQ */}
+                    <section
+                        ref={faqRef}
+                        className={`bg-gray-50 fade-in ${faqVisible ? 'visible' : ''}`}
+                    >
+                        <div className="max-w-3xl mx-auto">
+                            <h2 className="section-title text-center mb-12">Frequently Asked Questions</h2>
+
+                            <div>
+                                {faqs.map((faq, idx) => (
+                                    <div key={idx} className="accordion-item">
+                                        <button
+                                            className="accordion-button"
+                                            onClick={() => setExpandedFAQ(expandedFAQ === idx ? null : idx)}
+                                        >
+                                            <span>{faq.q}</span>
+                                            <span>{expandedFAQ === idx ? '−' : '+'}</span>
+                                        </button>
+                                        <div className={`accordion-content ${expandedFAQ === idx ? 'active' : ''}`}>
+                                            <p className="text-gray-600">{faq.a}</p>
+                                        </div>
+                                    </div>
+                                ))}
+                            </div>
+                        </div>
+                    </section>
+                </>
+            );
+        };
+
+        // Contact Page
+        const ContactPage = () => {
+            const [formData, setFormData] = useState({
+                name: '',
+                email: '',
+                phone: '',
+                eventDate: '',
+                guestCount: '',
+                packageInterest: '',
+                message: ''
+            });
+            const [submitted, setSubmitted] = useState(false);
+            const [errors, setErrors] = useState({});
+
+            const handleInputChange = (e) => {
+                const { name, value } = e.target;
+                setFormData(prev => ({ ...prev, [name]: value }));
+                if (errors[name]) {
+                    setErrors(prev => ({ ...prev, [name]: '' }));
+                }
+            };
+
+            const validateForm = () => {
+                const newErrors = {};
+
+                if (!formData.name.trim()) newErrors.name = 'Name is required';
+                if (!formData.email.trim()) newErrors.email = 'Email is required';
+                else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email)) newErrors.email = 'Please enter a valid email';
+                if (!formData.phone.trim()) newErrors.phone = 'Phone is required';
+                if (!formData.eventDate) newErrors.eventDate = 'Event date is required';
+                if (!formData.guestCount) newErrors.guestCount = 'Guest count is required';
+
+                return newErrors;
+            };
+
+            const handleSubmit = (e) => {
+                e.preventDefault();
+                const newErrors = validateForm();
+
+                if (Object.keys(newErrors).length === 0) {
+                    setSubmitted(true);
+                    setTimeout(() => {
+                        setSubmitted(false);
+                        setFormData({ name: '', email: '', phone: '', eventDate: '', guestCount: '', packageInterest: '', message: '' });
+                    }, 3000);
+                } else {
+                    setErrors(newErrors);
+                }
+            };
+
+            return (
+                <>
+                    {/* Hero */}
+                    <div
+                        className="hero-image h-64 flex items-center justify-center text-white pt-16"
+                        style={{ backgroundImage: "url('img/outdoor-sunset.jpeg')" }}
+                    >
+                        <h1 style={{ fontFamily: "'Playfair Display', serif", position: 'relative', zIndex: 2 }} className="text-5xl font-bold">
+                            Get in Touch
+                        </h1>
+                    </div>
+
+                    {/* Contact Section */}
+                    <section className="bg-white">
+                        <div className="max-w-6xl mx-auto">
+                            <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
+                                {/* Form */}
+                                <div>
+                                    <h2 style={{ fontFamily: "'Playfair Display', serif", color: 'var(--sage-dark)' }} className="text-3xl font-bold mb-8">
+                                        Let's Plan Together
+                                    </h2>
+
+                                    {submitted ? (
+                                        <div style={{ backgroundColor: 'var(--cream-mid)' }} className="border-l-4 border-green-500 p-6 rounded">
+                                            <h3 className="text-xl font-semibold mb-2" style={{ color: 'var(--sage-dark)' }}>
+                                                Thank You!
+                                            </h3>
+                                            <p className="text-gray-600">
+                                                We've received your inquiry and will be in touch within 24 hours. We're excited to discuss your celebration!
+                                            </p>
+                                        </div>
+                                    ) : (
+                                        <form onSubmit={handleSubmit} className="space-y-6">
+                                            <div className="form-group">
+                                                <label htmlFor="name" className="form-label">Full Name *</label>
+                                                <input
+                                                    type="text"
+                                                    id="name"
+                                                    name="name"
+                                                    value={formData.name}
+                                                    onChange={handleInputChange}
+                                                    className={`form-input w-full ${errors.name ? 'border-red-500' : ''}`}
+                                                />
+                                                {errors.name && <p className="text-red-500 text-sm mt-1">{errors.name}</p>}
+                                            </div>
+
+                                            <div className="form-group">
+                                                <label htmlFor="email" className="form-label">Email Address *</label>
+                                                <input
+                                                    type="email"
+                                                    id="email"
+                                                    name="email"
+                                                    value={formData.email}
+                                                    onChange={handleInputChange}
+                                                    className={`form-input w-full ${errors.email ? 'border-red-500' : ''}`}
+                                                />
+                                                {errors.email && <p className="text-red-500 text-sm mt-1">{errors.email}</p>}
+                                            </div>
+
+                                            <div className="form-group">
+                                                <label htmlFor="phone" className="form-label">Phone Number *</label>
+                                                <input
+                                                    type="tel"
+                                                    id="phone"
+                                                    name="phone"
+                                                    value={formData.phone}
+                                                    onChange={handleInputChange}
+                                                    className={`form-input w-full ${errors.phone ? 'border-red-500' : ''}`}
+                                                />
+                                                {errors.phone && <p className="text-red-500 text-sm mt-1">{errors.phone}</p>}
+                                            </div>
+
+                                            <div className="form-group">
+                                                <label htmlFor="eventDate" className="form-label">Event Date *</label>
+                                                <input
+                                                    type="date"
+                                                    id="eventDate"
+                                                    name="eventDate"
+                                                    value={formData.eventDate}
+                                                    onChange={handleInputChange}
+                                                    className={`form-input w-full ${errors.eventDate ? 'border-red-500' : ''}`}
+                                                />
+                                                {errors.eventDate && <p className="text-red-500 text-sm mt-1">{errors.eventDate}</p>}
+                                            </div>
+
+                                            <div className="form-group">
+                                                <label htmlFor="guestCount" className="form-label">Approximate Guest Count *</label>
+                                                <select
+                                                    id="guestCount"
+                                                    name="guestCount"
+                                                    value={formData.guestCount}
+                                                    onChange={handleInputChange}
+                                                    className={`form-select w-full ${errors.guestCount ? 'border-red-500' : ''}`}
+                                                >
+                                                    <option value="">Select a range</option>
+                                                    <option value="25-50">25-50 guests</option>
+                                                    <option value="50-100">50-100 guests</option>
+                                                    <option value="100-150">100-150 guests</option>
+                                                    <option value="150-200">150-200 guests</option>
+                                                </select>
+                                                {errors.guestCount && <p className="text-red-500 text-sm mt-1">{errors.guestCount}</p>}
+                                            </div>
+
+                                            <div className="form-group">
+                                                <label htmlFor="packageInterest" className="form-label">Package Interest</label>
+                                                <select
+                                                    id="packageInterest"
+                                                    name="packageInterest"
+                                                    value={formData.packageInterest}
+                                                    onChange={handleInputChange}
+                                                    className="form-select w-full"
+                                                >
+                                                    <option value="">Select a package</option>
+                                                    <option value="willow">Willow - $8,500</option>
+                                                    <option value="heritage">Heritage - $14,500</option>
+                                                    <option value="bespoke">Bespoke - $22,000</option>
+                                                    <option value="unsure">I'm not sure</option>
+                                                </select>
+                                            </div>
+
+                                            <div className="form-group">
+                                                <label htmlFor="message" className="form-label">Tell Us About Your Vision</label>
+                                                <textarea
+                                                    id="message"
+                                                    name="message"
+                                                    value={formData.message}
+                                                    onChange={handleInputChange}
+                                                    rows="5"
+                                                    className="form-textarea w-full"
+                                                ></textarea>
+                                            </div>
+
+                                            <button type="submit" className="btn-primary w-full py-3 rounded">
+                                                Send Inquiry
+                                            </button>
+                                        </form>
+                                    )}
+                                </div>
+
+                                {/* Contact Info */}
+                                <div>
+                                    <h2 style={{ fontFamily: "'Playfair Display', serif", color: 'var(--sage-dark)' }} className="text-3xl font-bold mb-8">
+                                        Contact Information
+                                    </h2>
+
+                                    <div className="space-y-8 mb-12">
+                                        <div>
+                                            <h3 style={{ color: 'var(--terracotta)' }} className="font-semibold text-lg mb-2">Phone</h3>
+                                            <p className="text-gray-600">(555) 123-4567</p>
+                                            <p className="text-sm text-gray-500 mt-1">Available Monday-Friday, 9am-5pm PT</p>
+                                        </div>
+
+                                        <div>
+                                            <h3 style={{ color: 'var(--terracotta)' }} className="font-semibold text-lg mb-2">Email</h3>
+                                            <p className="text-gray-600">hello@woolandwillow.com</p>
+                                            <p className="text-sm text-gray-500 mt-1">We reply within 24 hours</p>
+                                        </div>
+
+                                        <div>
+                                            <h3 style={{ color: 'var(--terracotta)' }} className="font-semibold text-lg mb-2">Address</h3>
+                                            <p className="text-gray-600">
+                                                The Wool and Willow<br/>
+                                                247 Heritage Lane<br/>
+                                                Willow Valley, CA 95670<br/>
+                                                United States
+                                            </p>
+                                        </div>
+
+                                        <div>
+                                            <h3 style={{ color: 'var(--terracotta)' }} className="font-semibold text-lg mb-2">Follow Us</h3>
+                                            <div className="flex gap-4">
+                                                <a href="#" className="text-2xl hover:opacity-75 transition">📘</a>
+                                                <a href="#" className="text-2xl hover:opacity-75 transition">📷</a>
+                                                <a href="#" className="text-2xl hover:opacity-75 transition">📌</a>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    {/* Map placeholder */}
+                                    <div className="image-placeholder h-64 rounded-lg flex items-center justify-center">
+                                        <div className="text-white text-center">
+                                            <div className="text-4xl mb-2">📍</div>
+                                            <div className="text-lg">Location Map</div>
+                                            <div className="text-sm opacity-75">Willow Valley, CA</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                </>
+            );
+        };
+
+        // Main App Component
+        const App = () => {
+            const routes = [
+                { path: '/', element: <HomePage /> },
+                { path: '/about', element: <AboutPage /> },
+                { path: '/spaces', element: <SpacesPage /> },
+                { path: '/gallery', element: <GalleryPage /> },
+                { path: '/packages', element: <PackagesPage /> },
+                { path: '/contact', element: <ContactPage /> },
+            ];
+            return (
+                <SimpleRouter>
+                    <Navbar />
+                    <RouteSwitch routes={routes} />
+                    <Footer />
+                    <BackToTopButton />
+                </SimpleRouter>
+            );
+        };
+
+        // Render the app
+        const root = ReactDOM.createRoot(document.getElementById('root'));
+        root.render(<App />);
+    </script>
+</body>
+</html>
